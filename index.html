@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>U.S. Treasury Debt & Financing Monitor</title>
+  <meta name="description"
+    content="Tracking U.S. Treasury debt structure, refinancing pressure and interest rates.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Center for Tax and Budget Policy</div>
+      <h1>U.S. Treasury Debt & Financing Monitor</h1>
+      <p class="dek">Tracking federal debt structure, refinancing pressure and Treasury yields.</p>
+      <div class="freshness-row">
+        <span id="treasuryFresh"></span>
+
+        <span id="mspdFresh"></span>
+        <span id="curveFresh"></span>
+      </div>
+    </div>
+  </header>
+  <nav class="section-nav">
+    <div class="wrap nav-inner"><a href="#market">Market conditions</a><a href="#debt">Debt structure</a><a
+        href="#refi">Refinancing pressure</a><a href="#methodology">Methodology</a></div>
+  </nav>
+  <main class="wrap">
+    <section id="market">
+      <div class="section-head"><div><div class="kicker">Market conditions</div><h2>Treasury interest rates</h2></div><button class="method-btn" data-dialog="marketMethod">How to read this</button></div>
+      <div id="freshnessWarning" class="caption" role="status"></div>
+      <div class="cards three">
+        <article class="metric-card"><span>10-Year Treasury</span><strong id="ust10"></strong><small id="ust10chg"></small><div class="context" id="ust10ctx"></div></article>
+        <article class="metric-card"><span>10-Year Real Yield</span><strong id="real10"></strong><small>Inflation-protected Treasury yield</small><div class="context" id="real10ctx"></div></article>
+        <article class="metric-card"><span>10-Year Breakeven Inflation</span><strong id="breakeven"></strong><small>Nominal minus real yield</small><div class="context">Includes inflation risk and liquidity premiums</div></article>
+      </div>
+      <article class="panel"><div class="panel-top"><div><div class="panel-title">Treasury yield history</div><div class="panel-sub">10-year nominal and real constant-maturity yields</div></div><div class="panel-actions"><div class="range-buttons"><button data-range="30">1M</button><button data-range="90">3M</button><button data-range="365" class="active">1Y</button><button data-range="all">All</button></div><button class="download-btn" data-download="rates">CSV</button></div></div><div id="ratesChart" class="chart"></div></article>
+      <p class="caption">External credit-market references: <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM">Investment grade</a> · <a href="https://fred.stlouisfed.org/series/BAMLC0A4CBBB">BBB</a> · <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">High yield</a>.</p>
+    </section>
+
+    <section id="debt">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Debt structure</div>
+          <h2>The Treasury maturity wall</h2>
+        </div><button class="method-btn" data-dialog="debtMethod">Methodology</button>
+      </div>
+      <div class="cards three">
+        <article class="metric-card large"><span>Marketable Treasury debt</span><strong id="debtTotal"></strong><small
+            id="mspd"></small></article>
+        <article class="metric-card large"><span>Weighted-average maturity</span><strong
+            id="wam"></strong><small>Face-value weighted</small></article>
+        <article class="metric-card large"><span>Estimated modified duration</span><strong
+            id="duration"></strong><small>Nominal Bills, Notes and Bonds</small></article>
+      </div>
+      <article class="panel feature-panel">
+        <div class="panel-top">
+          <div>
+            <div class="panel-title">Marketable Treasury debt by maturity year</div>
+            <div class="panel-sub">Stacked by security class</div>
+          </div><div class="panel-actions"><div class="toggle-group" id="wallModeToggle"><button class="active" data-wall-mode="amount">Face amount</button><button data-wall-mode="share">Share of debt</button></div><button class="download-btn" data-download="wall">CSV</button></div>
+        </div>
+        <div id="wallChart" class="chart tall"></div>
+      </article>
+      <div class="horizon-grid" id="horizonCards"></div>
+      <article class="panel">
+        <div class="panel-top">
+          <div>
+            <div class="panel-title">Marketable debt composition</div>
+            <div class="panel-sub">Share of outstanding marketable debt</div>
+          </div>
+        </div>
+        <div id="compositionChart" class="chart"></div>
+      </article>
+    </section>
+    <section id="refi">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Refinancing pressure</div>
+          <h2>What happens as existing debt matures?</h2>
+        </div><button class="method-btn" data-dialog="refiMethod">How is refinancing cost estimated?</button>
+      </div>
+      <p class="section-lead" id="refiLead"></p>
+      <div class="cards three refi-summary">
+        <article class="metric-card large"><span>Debt maturing within 3 years</span><strong id="refi3yrDebt"></strong><small id="refi3yrShare"></small></article>
+        <article class="metric-card large"><span>Debt maturing within 2 years</span><strong id="refi2yrDebt"></strong><small id="refi2yrShare"></small></article>
+        <article class="metric-card large"><span>Estimated annual interest reset through 2028</span><strong id="refiResetThrough2028"></strong><small id="refiScenarioLabel">At current replacement yields</small></article>
+      </div>
+     <!-- Refinancing controls -->
+<div class="refi-controls-bar">
+
+  <div class="refi-control-group">
+    <span class="refi-control-label">Chart range</span>
+
+    <div class="refi-range-buttons">
+      <button class="active" data-refi-range="near">2026–2036</button>
+      <button data-refi-range="all">All years</button>
+    </div>
+  </div>
+
+  <div class="refi-control-group">
+    <span class="refi-control-label">Interest-rate scenario</span>
+
+    <div class="rate-scenario-buttons">
+      <button data-rate-shift="-100">−100 bp</button>
+      <button class="active" data-rate-shift="0">Current rates</button>
+      <button data-rate-shift="100">+100 bp</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="grid two refi-chart-grid">
+
+  <article class="panel">
+
+    <div class="panel-top">
+      <div>
+        <div class="panel-title">
+          Existing coupon vs. replacement yield
+        </div>
+
+        <div class="panel-sub">
+          Average rate on maturing debt compared with the refinancing scenario
+        </div>
+      </div>
+
+      <button class="download-btn" data-download="refi">
+        CSV
+      </button>
+    </div>
+
+    <div id="refiDebtChart" class="chart"></div>
+
+  </article>
+
+  <article class="panel">
+
+    <div class="panel-top">
+      <div>
+        <div class="panel-title">
+          Estimated annual interest-cost reset
+        </div>
+
+        <div class="panel-sub" id="interestScenarioSub">
+          Scenario using current replacement yields
+        </div>
+
+        <div class="refi-interest-total">
+          Estimated annual interest-cost change, 2026–2036:
+          <strong id="refiInterestTotal"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="interestChart" class="chart"></div>
+
+  </article>
+
+</div>
+      <article class="highlight-card">
+        <div class="highlight-year" id="highlightYear"></div>
+        <div>
+          <div class="highlight-title" id="highlightTitle"></div>
+          <p id="highlightText"></p>
+        </div>
+      </article>
+      <article class="panel table-panel">
+        <div class="panel-title">Refinancing detail</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Debt maturing</th>
+                <th>Existing coupon</th>
+                <th>Replacement yield</th>
+                <th>Rate reset</th>
+                <th>Annual interest change</th>
+              </tr>
+            </thead>
+            <tbody id="refiTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+    <section id="methodology">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Sources and notes</div>
+          <h2>Data methodology</h2>
+        </div>
+      </div>
+      <div class="sources-card">
+        <p><strong>Primary sources:</strong> U.S. Treasury Fiscal Data for debt structure and auction data. Treasury yields are obtained directly from the U.S. Department of the Treasury, with the Federal Reserve's H.15 interest-rate series, accessed through FRED, serving as an automatic alternative data source. The rate history shown here is from Federal Reserve H.15 via FRED. No corporate spread observations are reproduced.</p>
+
+        <p>Treasury rate history and the refinancing curve can have different observation dates. Treasury debt structure updates monthly with the Monthly Statement of the Public Debt.</p>
+
+        <p>The refinancing-cost analysis is a scenario estimate based on the latest available nominal Treasury yield curve and should not be interpreted as an official Treasury forecast.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div> Center for Tax and Budget Policy · Rice University</div>
+      <div> Created and maintained by John Diamond </div>
+    </div> 
+  </footer>
+  <dialog id="marketMethod"><button class="close-dialog">×</button><h3>Treasury interest rates</h3><p>Nominal and real 10-year yields are Federal Reserve H.15 observations obtained through FRED. Their difference is a breakeven inflation measure, not a pure forecast of inflation. Changes use actual paired observations.</p></dialog>
+  <dialog id="debtMethod"><button class="close-dialog">×</button>
+    <h3>Debt structure</h3>
+    <p>The maturity wall uses Treasury security-level data from the Monthly Statement of the Public Debt and groups
+      outstanding principal by maturity year and security class.</p>
+    <p>Weighted-average maturity is face-value weighted. The duration measure is an estimate for nominal Bills, Notes
+      and Bonds; TIPS and FRNs are excluded from the aggregate duration estimate.</p>
+  </dialog>
+  <dialog id="refiMethod"><button class="close-dialog">×</button>
+    <h3>How is refinancing cost estimated?</h3>
+    <p>The dashboard compares the average coupon on fixed-rate nominal Treasury notes and bonds maturing in each year with an estimated replacement yield from the current Treasury curve.</p>
+    <div class="formula-box">Estimated annual interest reset = debt maturing × (replacement yield − existing coupon)</div>
+    <p>The <strong>Current rates</strong> scenario uses the latest Treasury curve. The <strong>+100 bp</strong> and <strong>−100 bp</strong> scenarios shift replacement yields up or down by one percentage point to illustrate sensitivity to future rates.</p>
+    <p>This is a scenario analysis, not an official Treasury forecast. Actual interest costs will depend on future rates, issuance choices, maturity composition, buybacks, and the mix of bills, notes, bonds, TIPS, and FRNs.</p>
+  </dialog>
+  <script src="data/dashboard_data.js"></script>
+  <script src="dashboard.js"></script>
+  
+</body>
+
+</html>
