@@ -9,25 +9,32 @@
     content="Tracking U.S. Treasury debt structure, refinancing pressure and interest rates.">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-</head>
+<style>
+#auctions .auction-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#auctions .auction-controls label{font-size:.8rem;font-weight:700;color:var(--muted)}
+#auctions select{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);font:inherit;min-height:40px}
+#auctions .chart{min-width:0;width:100%}#auctions .panel{min-width:0}#auctions .above{color:#2f6e4f;font-weight:700}#auctions .below{color:#9f3f3f;font-weight:700}#auctions .auction-context{margin:12px 0;color:var(--muted);font-size:.85rem}#auctions .auction-summary{margin-bottom:24px}#auctions .auction-summary button{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;text-align:left;padding:0}#auctions .auction-summary td:nth-child(2),#auctions .auction-summary th:nth-child(2){text-align:left}#auctions .chart .empty{height:100%}#auctions .auction-summary tr{cursor:default}#auctions #auctionDownload:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){#auctions .auction-controls{grid-template-columns:1fr}}
+</style></head>
 
 <body>
   <header class="hero">
     <div class="wrap">
       <div class="eyebrow">Center for Tax and Budget Policy</div>
       <h1>U.S. Treasury Debt & Financing Monitor</h1>
-      <p class="dek">Tracking federal debt structure, refinancing pressure and Treasury yields.</p>
+      <p class="dek">Tracking federal debt structure, refinancing pressure, Treasury yields and auction demand.</p>
       <div class="freshness-row">
         <span id="treasuryFresh"></span>
 
         <span id="mspdFresh"></span>
         <span id="curveFresh"></span>
+        <span id="auctionFresh">Auction results: unavailable</span>
       </div>
     </div>
   </header>
   <nav class="section-nav">
     <div class="wrap nav-inner"><a href="#market">Market conditions</a><a href="#debt">Debt structure</a><a
-        href="#refi">Refinancing pressure</a><a href="#methodology">Methodology</a></div>
+        href="#refi">Refinancing pressure</a><a href="#auctions">Auction demand</a><a href="#methodology">Methodology</a></div>
   </nav>
   <main class="wrap">
     <section id="market">
@@ -188,6 +195,22 @@
         </div>
       </article>
     </section>
+<section id="auctions">
+<div class="section-head"><div><div class="kicker">Market demand</div><h2>Treasury auctions &amp; investor participation</h2></div><button class="method-btn" data-dialog="auctionMethod">Methodology</button></div>
+<p id="auctionCoverage" class="caption" role="status">Auction dataset not loaded.</p>
+<article class="panel auction-summary"><div class="panel-title">Latest observed auctions across maturities</div><div class="panel-sub">Regular bill, nominal, TIPS and FRN maturities observed in the past year. Click a maturity to explore its history. Dates vary by auction schedule.</div><div class="table-scroll"><table><thead><tr><th>Security</th><th>Maturity</th><th>Date</th><th>Offering ($B)</th><th>Bid-to-cover</th><th>Prior 12 avg</th><th>Difference (%)</th><th>Dealer (%)</th></tr></thead><tbody id="auctionOverview"></tbody></table></div></article>
+<div class="refi-controls-bar auction-controls">
+<label>Security type<br><select id="auctionCategory"></select></label><label>Maturity<br><select id="auctionTerm"></select></label><label>Historical period<br><select id="auctionPeriod"><option value="1">1 year</option><option value="5" selected>5 years</option><option value="10">10 years</option><option value="2000">Since 2000</option><option value="all">All available</option></select></label>
+</div><p class="auction-context" id="auctionSelection" role="status"></p><div class="cards three">
+<article class="metric-card"><span>Latest observed offering</span><strong id="auctionSize">—</strong><small id="auctionDate"></small></article>
+<article class="metric-card"><span id="auctionRateLabel">Auction rate</span><strong id="auctionRate">—</strong><small id="auctionRateContext"></small></article>
+<article class="metric-card"><span>Bid-to-cover ratio</span><strong id="auctionBTC">—</strong><small id="auctionBenchmark"></small><div class="context" id="auctionDifference"></div></article>
+<article class="metric-card"><span>Primary dealer share</span><strong id="auctionDealer">—</strong><small id="auctionDealerAvg"></small></article>
+<article class="metric-card"><span>Direct bidder share</span><strong id="auctionDirect">—</strong><small id="auctionDirectAvg"></small></article>
+<article class="metric-card"><span>Indirect bidder share</span><strong id="auctionIndirect">—</strong><small id="auctionIndirectAvg"></small></article></div>
+<div class="grid two"><article class="panel"><div class="panel-title">Bid-to-cover ratio</div><div class="panel-sub">Reported auctions and previous 12 comparable observations</div><div class="chart" id="auctionDemandChart"></div></article><article class="panel"><div class="panel-top"><div><div class="panel-title">Competitive bidder allocation</div><div class="panel-sub">Share of competitive awards (%)</div></div><label><span class="panel-sub">View</span><select id="auctionAllocationMode"><option value="line">Lines</option><option value="stack">Stacked bars</option></select></label></div><div class="chart" id="auctionAllocationChart"></div></article><article class="panel"><div class="panel-title">Offering size</div><div class="panel-sub">Individual auction offerings and prior 12 average; not net issuance</div><div class="chart" id="auctionSizeChart"></div></article><article class="panel"><div class="panel-title" id="auctionRateTitle">Auction rate</div><div class="chart" id="auctionRateChart"></div></article></div>
+<article class="panel table-panel"><div class="panel-top"><div><div class="panel-title">Recent matching auctions</div><div class="panel-sub">Latest 25 observed results in selected range</div></div><button id="auctionDownload" class="download-btn">CSV — selected range</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Offering ($B)</th><th>Bid-to-cover</th><th>Prior 12 avg</th><th>Difference (%)</th><th>Rate (%)</th><th>Dealer (%)</th><th>Direct (%)</th><th>Indirect (%)</th><th>Reopening</th></tr></thead><tbody id="auctionTable"></tbody></table></div></article>
+<p class="caption">Sources: <a href="https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/">Treasury Fiscal Data</a> and <a href="https://www.treasurydirect.gov/auctions/announcements-data-results/">TreasuryDirect</a>. Recent coverage is not independently verified. Missing auctions may affect historical benchmarks. Aggregate issuance is not shown.</p></section>
     <section id="methodology">
       <div class="section-head">
         <div>
@@ -225,8 +248,11 @@
     <p>The <strong>Current rates</strong> scenario uses the latest Treasury curve. The <strong>+100 bp</strong> and <strong>−100 bp</strong> scenarios shift replacement yields up or down by one percentage point to illustrate sensitivity to future rates.</p>
     <p>This is a scenario analysis, not an official Treasury forecast. Actual interest costs will depend on future rates, issuance choices, maturity composition, buybacks, and the mix of bills, notes, bonds, TIPS, and FRNs.</p>
   </dialog>
+  <dialog id="auctionMethod"><button class="close-dialog">×</button><h3>Auction methodology</h3><p>Completed auction records are merged by auction date and CUSIP. Bills are grouped by current term; reopened notes and bonds by original term. TIPS, floating-rate notes and cash management bills are separate categories.</p><p>Bid-to-cover is Treasury’s reported ratio. Benchmarks use the previous 12 available comparable observations, excluding the current auction. Missing observations remain missing. Bidder share and offering benchmarks use the previous 12 comparable records with nonmissing values, excluding the current auction; benchmarks require 12 observations. The percentage difference is relative to the prior average, not a causal measure of demand. Bidder shares divide competitive awards by total competitive awards; inconsistent allocations are suppressed. Indirect bidders are not necessarily foreign investors.</p><p>Bill rates are investment rates; nominal and TIPS rates are nominal and real clearing yields, respectively; FRNs use discount margins. Recent coverage has not been independently verified, so benchmarks may omit auctions. No aggregate issuance or auction tails are reported.</p></dialog>
+  <script src="data/auction_data.js"></script>
   <script src="data/dashboard_data.js"></script>
   <script src="dashboard.js"></script>
+  <script src="auctions.js"></script>
   
 </body>
 
