@@ -15,7 +15,7 @@
 #auctions select{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);font:inherit;min-height:40px}
 #auctions .chart{min-width:0;width:100%}#auctions .panel{min-width:0}#auctions .above{color:#2f6e4f;font-weight:700}#auctions .below{color:#9f3f3f;font-weight:700}#auctions .auction-context{margin:12px 0;color:var(--muted);font-size:.85rem}#auctions .auction-summary{margin-bottom:24px}#auctions .auction-summary button{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;text-align:left;padding:0}#auctions .auction-summary td:nth-child(2),#auctions .auction-summary th:nth-child(2){text-align:left}#auctions .chart .empty{height:100%}#auctions .auction-summary tr{cursor:default}#auctions #auctionDownload:disabled{opacity:.5;cursor:default}
 @media(max-width:700px){#auctions .auction-controls{grid-template-columns:1fr}}
-</style></head>
+#calendar select{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);font:inherit;margin-left:8px}#calendar .panel{min-width:0}#calendar .table-scroll th{white-space:nowrap}#calendar tr{cursor:default}</style></head>
 
 <body>
   <header class="hero">
@@ -28,13 +28,14 @@
 
         <span id="mspdFresh"></span>
         <span id="curveFresh"></span>
+        <span id="calendarFresh">Calendar: unavailable</span>
         <span id="auctionFresh">Auction results: unavailable</span>
       </div>
     </div>
   </header>
   <nav class="section-nav">
     <div class="wrap nav-inner"><a href="#market">Market conditions</a><a href="#debt">Debt structure</a><a
-        href="#refi">Refinancing pressure</a><a href="#auctions">Auction demand</a><a href="#methodology">Methodology</a></div>
+        href="#refi">Refinancing pressure</a><a href="#calendar">Upcoming auctions</a><a href="#auctions">Auction demand</a><a href="#methodology">Methodology</a></div>
   </nav>
   <main class="wrap">
     <section id="market">
@@ -195,6 +196,14 @@
         </div>
       </article>
     </section>
+<section id="calendar">
+<div class="section-head"><div><div class="kicker">Forward financing</div><h2>Upcoming Treasury auctions</h2></div><button class="method-btn" data-dialog="calendarMethod">Methodology</button></div>
+<p class="caption" id="calendarCoverage" role="status">Calendar snapshot unavailable.</p>
+<div class="cards three"><article class="metric-card"><span>Announced offerings · next 7 days</span><strong id="calendar7">—</strong><small>Published amounts only</small></article><article class="metric-card"><span>Announced offerings · next 30 days</span><strong id="calendar30">—</strong><small>Not a complete monthly forecast</small></article><article class="metric-card"><span>Scheduled auctions · next 30 days</span><strong id="calendarCount">—</strong><small><span id="calendarPending" style="display:inline;min-height:0">—</span> amounts pending</small></article></div>
+<div class="refi-controls-bar" style="flex-wrap:wrap"><label>Upcoming auction window <select id="calendarHorizon"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label><label>Chart grouped by <select id="calendarBasis"><option value="auction_date">Auction date</option><option value="settlement_date">Settlement date</option></select></label></div>
+<article class="panel"><div class="panel-title">Announced offerings and pending auction counts</div><p class="caption">Gross announced offerings for selected upcoming auctions; pending amounts are not zeros.</p><div id="calendarChart" class="chart"></div></article>
+<article class="panel table-panel"><div class="panel-top"><div><div class="panel-title">Published upcoming schedule</div><div class="panel-sub">All dates subject to change</div></div><button class="download-btn" id="calendarDownload">CSV — selected window</button></div><div class="table-scroll"><table><thead><tr><th>Auction</th><th>Announcement</th><th>Settlement</th><th>Security</th><th>Term</th><th>Reopening</th><th>Offering</th><th>Status</th></tr></thead><tbody id="calendarTable"></tbody></table></div></article>
+<p class="caption">Source: <a href="https://www.treasurydirect.gov/auctions/announcements-data-results/">TreasuryDirect</a>. Announced offerings are gross amounts, not net borrowing. The schedule may cover less than the selected horizon.</p></section>
 <section id="auctions">
 <div class="section-head"><div><div class="kicker">Market demand</div><h2>Treasury auctions &amp; investor participation</h2></div><button class="method-btn" data-dialog="auctionMethod">Methodology</button></div>
 <p id="auctionCoverage" class="caption" role="status">Auction dataset not loaded.</p>
@@ -249,10 +258,13 @@
     <p>This is a scenario analysis, not an official Treasury forecast. Actual interest costs will depend on future rates, issuance choices, maturity composition, buybacks, and the mix of bills, notes, bonds, TIPS, and FRNs.</p>
   </dialog>
   <dialog id="auctionMethod"><button class="close-dialog">×</button><h3>Auction methodology</h3><p>Completed auction records are merged by auction date and CUSIP. Bills are grouped by current term; reopened notes and bonds by original term. TIPS, floating-rate notes and cash management bills are separate categories.</p><p>Bid-to-cover is Treasury’s reported ratio. Benchmarks use the previous 12 available comparable observations, excluding the current auction. Missing observations remain missing. Bidder share and offering benchmarks use the previous 12 comparable records with nonmissing values, excluding the current auction; benchmarks require 12 observations. The percentage difference is relative to the prior average, not a causal measure of demand. Bidder shares divide competitive awards by total competitive awards; inconsistent allocations are suppressed. Indirect bidders are not necessarily foreign investors.</p><p>Bill rates are investment rates; nominal and TIPS rates are nominal and real clearing yields, respectively; FRNs use discount margins. Recent coverage has not been independently verified, so benchmarks may omit auctions. No aggregate issuance or auction tails are reported.</p></dialog>
+  <dialog id="calendarMethod"><button class="close-dialog">×</button><h3>Upcoming auction methodology</h3><p>Calendar dates and offering amounts come from TreasuryDirect. Blank amounts remain pending; no estimate is substituted. Bills use current terms; coupon securities use original terms when available. The window includes today and the next selected number of calendar days. Settlement chart groups the selected auctions by issue date, even if settlement falls outside the auction window. Same-day auctions may already have closed. Gross offerings exclude unannounced amounts and are not net issuance.</p></dialog>
+  <script src="data/calendar_data.js"></script>
   <script src="data/auction_data.js"></script>
   <script src="data/dashboard_data.js"></script>
   <script src="dashboard.js"></script>
   <script src="auctions.js"></script>
+  <script src="calendar.js"></script>
   
 </body>
 
