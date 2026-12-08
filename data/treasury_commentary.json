@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "published_utc": "2026-12-08T17:03:38.305584+00:00",
+  "findings": [
+    {
+      "section": "issuance",
+      "title": "Gross financing requirements",
+      "body": "Gross reported issues totaled $33.612 trillion over the 12 months ending 2026-11, versus $19.857 trillion five years earlier (+69.3%). Gross issues include repeated rollover and are not net borrowing.",
+      "observation": "2026-11-30",
+      "source": "Daily Treasury Statement, Table III-A",
+      "claim_id": 1
+    },
+    {
+      "section": "issuance",
+      "title": "Net marketable financing",
+      "body": "Rolling 12-month net issuance was $2.220 trillion (net issuance), versus $1.913 trillion (net issuance) a year earlier. It is at the 90th empirical percentile of available nominal rolling totals; this is not the budget deficit.",
+      "observation": "2026-11-30",
+      "source": "Daily Treasury Statement, Table III-A",
+      "claim_id": 2
+    },
+    {
+      "section": "issuance",
+      "title": "Financing composition",
+      "body": "Net bill issuance over the past 12 completed months was $885.3 billion (net issuance), compared with $333.5 billion (net issuance) a year earlier. The Daily Treasury Statement notes and bonds categories recorded $1.336 trillion (net issuance).",
+      "observation": "2026-11-30",
+      "source": "Daily Treasury Statement, Table III-A",
+      "claim_id": 3
+    },
+    {
+      "section": "issuance",
+      "title": "Rollover intensity",
+      "body": "Redemptions equaled 89.5% of reported gross issues in 2026-11; the rolling 12-month ratio was 93.4%. This measures the scale of redemptions relative to issues, not a tracing of proceeds.",
+      "observation": "2026-11-30",
+      "source": "Daily Treasury Statement, Table III-A",
+      "claim_id": 4
+    },
+    {
+      "section": "debt",
+      "title": "Short-term financing exposure",
+      "body": "Bills represented 23.41% of total marketable debt at 2026-11, versus 22.26% a year earlier (+1.15 percentage points). Bills mature within one year, so their share is one measure of exposure to frequent rate resets.",
+      "observation": "2026-11-30",
+      "source": "Monthly Statement of the Public Debt, Table I",
+      "claim_id": 5
+    },
+    {
+      "section": "debt",
+      "title": "Near-term maturities",
+      "body": "$15.03 trillion (46.2%) of the security-level debt universe matures within two years. Weighted average maturity is 5.73 years. The security-level universe differs slightly from MSPD Table I totals.",
+      "observation": "2026-11-30",
+      "source": "MSPD security-level dashboard",
+      "claim_id": 6
+    },
+    {
+      "section": "refi",
+      "title": "Interest-cost reset scenario",
+      "body": "The scenario for eligible fixed-rate nominal notes and bonds maturing through 2028 (excluding bills, TIPS and FRNs), using replacement yields matched to original terms, implies an estimated annual interest-cost change of +$116.1 billion at current replacement yields. This is an annualized scenario, not a forecast of budget outlays. Debt snapshot: 2026-11-30.",
+      "observation": "2026-12-07",
+      "source": "MSPD security-level data and Treasury replacement yield curve",
+      "claim_id": 7
+    },
+    {
+      "section": "market",
+      "title": "Treasury yield movements",
+      "body": "The 10-year nominal yield was 5.01% on 2026-12-04, +7 basis points versus 2026-11-27. The real yield was 2.90% and the breakeven was 2.11%. Breakevens include risk and liquidity premiums.",
+      "observation": "2026-12-04",
+      "source": "Federal Reserve H.15 via FRED (public dashboard)",
+      "claim_id": 8
+    },
+    {
+      "section": "auctions",
+      "title": "Recent auction demand",
+      "body": "3 of 7 observed auctions with 12-observation benchmarks had bid-to-cover below their own prior average in the window from 2026-12-01 through 2026-12-08. Coverage is not independently verified; this count is not a market stress measure.",
+      "observation": "2026-12-07",
+      "source": "Treasury auction results; bid-to-cover benchmark = arithmetic mean of previous 12 nonmissing observations in same category and term (current date excluded; bills use current term, others original term when available; reopenings pooled)",
+      "claim_id": 9
+    },
+    {
+      "section": "calendar",
+      "title": "Upcoming financing",
+      "body": "Published auctions from 2026-12-08 through 2026-12-15 include $151.0 billion of announced gross offerings (excluding pending amounts); 6 offerings have pending amounts. Schedule extends through 2026-12-15; coverage beyond that date is unknown. Offerings are not net borrowing.",
+      "observation": "2026-12-07",
+      "source": "TreasuryDirect upcoming auctions",
+      "claim_id": 10
+    }
+  ],
+  "trigger_values": {
+    "month_gross_issues": {
+      "value": 3181864.0,
+      "observation": "2026-11-30"
+    },
+    "r12_gross_issues": {
+      "value": 33612483.0,
+      "observation": "2026-11-30"
+    },
+    "r12_net_issuance": {
+      "value": 2220410.0,
+      "observation": "2026-11-30"
+    },
+    "rollover_r12": {
+      "value": 93.394091,
+      "observation": "2026-11-30"
+    },
+    "bill_share": {
+      "value": 23.412517,
+      "observation": "2026-11-30"
+    },
+    "stock_total": {
+      "value": 32497893.346306,
+      "observation": "2026-11-30"
+    },
+    "wam": {
+      "value": 5.729211,
+      "observation": "2026-11-30"
+    },
+    "maturity_2y": {
+      "value": 46.247297,
+      "observation": "2026-11-30"
+    },
+    "refi_reset": {
+      "value": 116.087022,
+      "observation": "2026-12-07"
+    },
+    "ust10": {
+      "value": 5.01,
+      "observation": "2026-12-04"
+    },
+    "real10": {
+      "value": 2.9,
+      "observation": "2026-12-04"
+    },
+    "breakeven": {
+      "value": 2.11,
+      "observation": "2026-12-04"
+    },
+    "auction_below": {
+      "value": 3.0,
+      "observation": "2026-12-07"
+    },
+    "calendar_announced": {
+      "value": 151000.0,
+      "observation": "2026-12-07"
+    }
+  },
+  "numerical_checks": 76,
+  "reviewed_findings": 10
+}
