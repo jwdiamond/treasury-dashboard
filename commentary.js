@@ -13,7 +13,7 @@
       if (!node || !findings.length) throw new Error('Incomplete commentary');
       const fragment = document.createDocumentFragment();
       const summary = document.createElement('summary');
-      summary.textContent = 'Economic insights · '+data.as_of;
+      summary.textContent = 'Automated economic insights · '+data.as_of;
       fragment.append(summary);
       for (const f of findings) {
         const article = document.createElement('article'); article.className = 'research-item';
