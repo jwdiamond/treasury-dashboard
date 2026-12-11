@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-08",
-  "published_utc": "2026-12-08T17:03:38.305584+00:00",
+  "as_of": "2026-12-11",
+  "published_utc": "2026-12-11T12:11:49.914015+00:00",
   "findings": [
     {
       "section": "issuance",
@@ -54,36 +54,37 @@
     {
       "section": "refi",
       "title": "Interest-cost reset scenario",
-      "body": "The scenario for eligible fixed-rate nominal notes and bonds maturing through 2028 (excluding bills, TIPS and FRNs), using replacement yields matched to original terms, implies an estimated annual interest-cost change of +$116.1 billion at current replacement yields. This is an annualized scenario, not a forecast of budget outlays. Debt snapshot: 2026-11-30.",
-      "observation": "2026-12-07",
+      "body": "The scenario for eligible fixed-rate nominal notes and bonds maturing through 2028 (excluding bills, TIPS and FRNs), using replacement yields matched to original terms, implies an estimated annual interest-cost change of +$113.2 billion at current replacement yields. This is an annualized scenario, not a forecast of budget outlays. Debt snapshot: 2026-11-30.",
+      "observation": "2026-12-10",
       "source": "MSPD security-level data and Treasury replacement yield curve",
       "claim_id": 7
     },
     {
       "section": "market",
       "title": "Treasury yield movements",
-      "body": "The 10-year nominal yield was 5.01% on 2026-12-04, +7 basis points versus 2026-11-27. The real yield was 2.90% and the breakeven was 2.11%. Breakevens include risk and liquidity premiums.",
-      "observation": "2026-12-04",
+      "body": "The 10-year nominal yield was 4.92% on 2026-12-09, -15 basis points versus 2026-12-02. The real yield was 2.81% and the breakeven was 2.11%. Breakevens include risk and liquidity premiums.",
+      "observation": "2026-12-09",
       "source": "Federal Reserve H.15 via FRED (public dashboard)",
       "claim_id": 8
     },
     {
       "section": "auctions",
       "title": "Recent auction demand",
-      "body": "3 of 7 observed auctions with 12-observation benchmarks had bid-to-cover below their own prior average in the window from 2026-12-01 through 2026-12-08. Coverage is not independently verified; this count is not a market stress measure.",
-      "observation": "2026-12-07",
+      "body": "4 of 9 observed auctions with 12-observation benchmarks had bid-to-cover below their own prior average in the window from 2026-12-04 through 2026-12-11. Coverage is not independently verified; this count is not a market stress measure.",
+      "observation": "2026-12-10",
       "source": "Treasury auction results; bid-to-cover benchmark = arithmetic mean of previous 12 nonmissing observations in same category and term (current date excluded; bills use current term, others original term when available; reopenings pooled)",
       "claim_id": 9
     },
     {
       "section": "calendar",
       "title": "Upcoming financing",
-      "body": "Published auctions from 2026-12-08 through 2026-12-15 include $151.0 billion of announced gross offerings (excluding pending amounts); 6 offerings have pending amounts. Schedule extends through 2026-12-15; coverage beyond that date is unknown. Offerings are not net borrowing.",
-      "observation": "2026-12-07",
+      "body": "Published auctions from 2026-12-11 through 2026-12-18 include $267.0 billion of announced gross offerings (excluding pending amounts); 0 offerings have pending amounts. Schedule extends through 2026-12-15; coverage beyond that date is unknown. Offerings are not net borrowing.",
+      "observation": "2026-12-11",
       "source": "TreasuryDirect upcoming auctions",
       "claim_id": 10
     }
   ],
+  "trigger_policy": "weekday-v1",
   "trigger_values": {
     "month_gross_issues": {
       "value": 3181864.0,
@@ -93,8 +94,84 @@
       "value": 33612483.0,
       "observation": "2026-11-30"
     },
+    "month_redemptions": {
+      "value": 2846988.0,
+      "observation": "2026-11-30"
+    },
+    "r12_redemptions": {
+      "value": 31392073.0,
+      "observation": "2026-11-30"
+    },
+    "month_net_issuance": {
+      "value": 334876.0,
+      "observation": "2026-11-30"
+    },
     "r12_net_issuance": {
       "value": 2220410.0,
+      "observation": "2026-11-30"
+    },
+    "month_net_bills": {
+      "value": 226904.0,
+      "observation": "2026-11-30"
+    },
+    "r12_net_bills": {
+      "value": 885281.0,
+      "observation": "2026-11-30"
+    },
+    "month_net_notes_bonds": {
+      "value": 107972.0,
+      "observation": "2026-11-30"
+    },
+    "r12_net_notes_bonds": {
+      "value": 1335631.0,
+      "observation": "2026-11-30"
+    },
+    "month_net_ffb": {
+      "value": 0.0,
+      "observation": "2026-11-30"
+    },
+    "r12_net_ffb": {
+      "value": -502.0,
+      "observation": "2026-11-30"
+    },
+    "gross_growth_1y": {
+      "value": 10.879603,
+      "observation": "2026-11-30"
+    },
+    "gross_growth_3y": {
+      "value": 52.628603,
+      "observation": "2026-11-30"
+    },
+    "gross_growth_5y": {
+      "value": 69.270967,
+      "observation": "2026-11-30"
+    },
+    "net_change_yoy": {
+      "value": 307043.0,
+      "observation": "2026-11-30"
+    },
+    "net_historical_percentile": {
+      "value": 90.123457,
+      "observation": "2026-11-30"
+    },
+    "net_bills_3m": {
+      "value": 360505.0,
+      "observation": "2026-11-30"
+    },
+    "r12_net_bills_prior_year": {
+      "value": 333531.0,
+      "observation": "2025-11-28"
+    },
+    "net_bills_change_yoy": {
+      "value": 551750.0,
+      "observation": "2026-11-30"
+    },
+    "net_bills_growth_yoy": {
+      "value": 165.426902,
+      "observation": "2026-11-30"
+    },
+    "rollover_month": {
+      "value": 89.475477,
       "observation": "2026-11-30"
     },
     "rollover_r12": {
@@ -109,37 +186,117 @@
       "value": 32497893.346306,
       "observation": "2026-11-30"
     },
+    "bill_share_change_1y": {
+      "value": 1.148473,
+      "observation": "2026-11-30"
+    },
+    "bill_share_change_3y": {
+      "value": 1.82617,
+      "observation": "2026-11-30"
+    },
+    "bill_share_change_5y": {
+      "value": 6.473707,
+      "observation": "2026-11-30"
+    },
     "wam": {
       "value": 5.729211,
+      "observation": "2026-11-30"
+    },
+    "security_stock": {
+      "value": 32.494241,
+      "observation": "2026-11-30"
+    },
+    "maturity_1y": {
+      "value": 34.482323,
       "observation": "2026-11-30"
     },
     "maturity_2y": {
       "value": 46.247297,
       "observation": "2026-11-30"
     },
+    "maturity_3y": {
+      "value": 55.144425,
+      "observation": "2026-11-30"
+    },
+    "maturity_5y": {
+      "value": 68.729935,
+      "observation": "2026-11-30"
+    },
+    "maturity_10y": {
+      "value": 81.891039,
+      "observation": "2026-11-30"
+    },
+    "maturity_2y_amount": {
+      "value": 15.027708,
+      "observation": "2026-11-30"
+    },
+    "refi_principal": {
+      "value": 6.634428,
+      "observation": "2026-12-10"
+    },
     "refi_reset": {
-      "value": 116.087022,
-      "observation": "2026-12-07"
+      "value": 113.160573,
+      "observation": "2026-12-10"
+    },
+    "refi_reset_up100": {
+      "value": 179.504848,
+      "observation": "2026-12-10"
+    },
+    "refi_reset_down100": {
+      "value": 46.816298,
+      "observation": "2026-12-10"
     },
     "ust10": {
-      "value": 5.01,
-      "observation": "2026-12-04"
+      "value": 4.92,
+      "observation": "2026-12-09"
     },
     "real10": {
-      "value": 2.9,
-      "observation": "2026-12-04"
+      "value": 2.81,
+      "observation": "2026-12-09"
     },
     "breakeven": {
       "value": 2.11,
-      "observation": "2026-12-04"
+      "observation": "2026-12-09"
+    },
+    "nominal_change_7d": {
+      "value": -15.0,
+      "observation": "2026-12-09"
+    },
+    "nominal_change_30d": {
+      "value": 4.0,
+      "observation": "2026-12-09"
+    },
+    "nominal_change_365d": {
+      "value": 74.0,
+      "observation": "2026-12-09"
+    },
+    "auction_count": {
+      "value": 9.0,
+      "observation": "2026-12-10"
     },
     "auction_below": {
+      "value": 4.0,
+      "observation": "2026-12-10"
+    },
+    "calendar_horizon_days": {
+      "value": "2026-12-15",
+      "observation": null
+    },
+    "calendar_known_count": {
       "value": 3.0,
-      "observation": "2026-12-07"
+      "observation": null
+    },
+    "calendar_pending_count": {
+      "value": 0.0,
+      "observation": null
     },
     "calendar_announced": {
-      "value": 151000.0,
-      "observation": "2026-12-07"
+      "value": 267000.0,
+      "observation": null
+    },
+    "reconciliation_exceptions": {
+      "value": 10.0,
+      "observation": "2026-11-30"
     }
   },
   "numerical_checks": 76,
