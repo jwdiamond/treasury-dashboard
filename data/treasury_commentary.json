@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-11",
-  "published_utc": "2026-12-11T12:11:49.914015+00:00",
+  "as_of": "2026-12-16",
+  "published_utc": "2026-12-16T20:39:25.320586+00:00",
   "findings": [
     {
       "section": "issuance",
@@ -54,32 +54,32 @@
     {
       "section": "refi",
       "title": "Interest-cost reset scenario",
-      "body": "The scenario for eligible fixed-rate nominal notes and bonds maturing through 2028 (excluding bills, TIPS and FRNs), using replacement yields matched to original terms, implies an estimated annual interest-cost change of +$113.2 billion at current replacement yields. This is an annualized scenario, not a forecast of budget outlays. Debt snapshot: 2026-11-30.",
-      "observation": "2026-12-10",
+      "body": "The scenario for eligible fixed-rate nominal notes and bonds maturing through 2028 (excluding bills, TIPS and FRNs), using replacement yields matched to original terms, implies an estimated annual interest-cost change of +$106.2 billion at current replacement yields. This is an annualized scenario, not a forecast of budget outlays. Debt snapshot: 2026-11-30.",
+      "observation": "2026-12-15",
       "source": "MSPD security-level data and Treasury replacement yield curve",
       "claim_id": 7
     },
     {
       "section": "market",
       "title": "Treasury yield movements",
-      "body": "The 10-year nominal yield was 4.92% on 2026-12-09, -15 basis points versus 2026-12-02. The real yield was 2.81% and the breakeven was 2.11%. Breakevens include risk and liquidity premiums.",
-      "observation": "2026-12-09",
+      "body": "The 10-year nominal yield was 4.86% on 2026-12-14, -15 basis points versus 2026-12-07. The real yield was 2.78% and the breakeven was 2.08%. Breakevens include risk and liquidity premiums.",
+      "observation": "2026-12-14",
       "source": "Federal Reserve H.15 via FRED (public dashboard)",
       "claim_id": 8
     },
     {
       "section": "auctions",
       "title": "Recent auction demand",
-      "body": "4 of 9 observed auctions with 12-observation benchmarks had bid-to-cover below their own prior average in the window from 2026-12-04 through 2026-12-11. Coverage is not independently verified; this count is not a market stress measure.",
-      "observation": "2026-12-10",
+      "body": "4 of 8 observed auctions with 12-observation benchmarks had bid-to-cover below their own prior average in the window from 2026-12-09 through 2026-12-16. Coverage is not independently verified; this count is not a market stress measure.",
+      "observation": "2026-12-16",
       "source": "Treasury auction results; bid-to-cover benchmark = arithmetic mean of previous 12 nonmissing observations in same category and term (current date excluded; bills use current term, others original term when available; reopenings pooled)",
       "claim_id": 9
     },
     {
       "section": "calendar",
       "title": "Upcoming financing",
-      "body": "Published auctions from 2026-12-11 through 2026-12-18 include $267.0 billion of announced gross offerings (excluding pending amounts); 0 offerings have pending amounts. Schedule extends through 2026-12-15; coverage beyond that date is unknown. Offerings are not net borrowing.",
-      "observation": "2026-12-11",
+      "body": "Published auctions from 2026-12-16 through 2026-12-23 include $195.0 billion of announced gross offerings (excluding pending amounts); 7 offerings have pending amounts. Schedule extends through 2026-12-23; coverage beyond that date is unknown. Offerings are not net borrowing.",
+      "observation": "2026-12-16",
       "source": "TreasuryDirect upcoming auctions",
       "claim_id": 10
     }
@@ -232,66 +232,66 @@
     },
     "refi_principal": {
       "value": 6.634428,
-      "observation": "2026-12-10"
+      "observation": "2026-12-15"
     },
     "refi_reset": {
-      "value": 113.160573,
-      "observation": "2026-12-10"
+      "value": 106.189017,
+      "observation": "2026-12-15"
     },
     "refi_reset_up100": {
-      "value": 179.504848,
-      "observation": "2026-12-10"
+      "value": 172.533292,
+      "observation": "2026-12-15"
     },
     "refi_reset_down100": {
-      "value": 46.816298,
-      "observation": "2026-12-10"
+      "value": 39.844742,
+      "observation": "2026-12-15"
     },
     "ust10": {
-      "value": 4.92,
-      "observation": "2026-12-09"
+      "value": 4.86,
+      "observation": "2026-12-14"
     },
     "real10": {
-      "value": 2.81,
-      "observation": "2026-12-09"
+      "value": 2.78,
+      "observation": "2026-12-14"
     },
     "breakeven": {
-      "value": 2.11,
-      "observation": "2026-12-09"
+      "value": 2.08,
+      "observation": "2026-12-14"
     },
     "nominal_change_7d": {
       "value": -15.0,
-      "observation": "2026-12-09"
+      "observation": "2026-12-14"
     },
     "nominal_change_30d": {
-      "value": 4.0,
-      "observation": "2026-12-09"
+      "value": -29.0,
+      "observation": "2026-12-14"
     },
     "nominal_change_365d": {
-      "value": 74.0,
-      "observation": "2026-12-09"
+      "value": 67.0,
+      "observation": "2026-12-14"
     },
     "auction_count": {
-      "value": 9.0,
-      "observation": "2026-12-10"
+      "value": 8.0,
+      "observation": "2026-12-16"
     },
     "auction_below": {
       "value": 4.0,
-      "observation": "2026-12-10"
+      "observation": "2026-12-16"
     },
     "calendar_horizon_days": {
-      "value": "2026-12-15",
+      "value": "2026-12-23",
       "observation": null
     },
     "calendar_known_count": {
-      "value": 3.0,
+      "value": 2.0,
       "observation": null
     },
     "calendar_pending_count": {
-      "value": 0.0,
+      "value": 7.0,
       "observation": null
     },
     "calendar_announced": {
-      "value": 267000.0,
+      "value": 195000.0,
       "observation": null
     },
     "reconciliation_exceptions": {
